@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site of Grace</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage" aria-label="Site of Grace">
+      <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+      <section id="player-meter" class="voice-meter player-meter" aria-hidden="true">
+        <span class="meter-name">Tarnished</span>
+        <div class="meter-particles">
+          <canvas class="meter-canvas"></canvas>
+        </div>
+      </section>
+
+      <section id="melina-meter" class="voice-meter melina-meter" aria-hidden="true">
+        <span class="meter-name">Melina</span>
+        <div class="meter-particles">
+          <canvas class="meter-canvas"></canvas>
+        </div>
+      </section>
+
+      <div class="hud">
+        <header class="status-bar">
+          <p class="kicker">Site of Grace</p>
+          <div class="controls" aria-label="Voice controls">
+            <button id="voice-toggle" class="icon-button" type="button" aria-label="Melina voice" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+              </svg>
+            </button>
+            <button id="player-tts-toggle" class="icon-button" type="button" aria-label="Player voice" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 11a7 7 0 0 1-14 0"></path>
+                <path d="M12 18v3"></path>
+              </svg>
+            </button>
+            <button id="subtitle-toggle" class="icon-button" type="button" aria-label="Subtitles" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M7 10h4"></path>
+                <path d="M13 10h4"></path>
+                <path d="M7 14h7"></path>
+              </svg>
+            </button>
+            <button id="autoplay-toggle" class="icon-button" type="button" aria-label="Autoplay subtitles" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5 11 7-11 7V5Z"></path>
+              </svg>
+            </button>
+            <select id="voice-select" aria-label="TTS voice"></select>
+          </div>
+        </header>
+
+        <section id="subtitle" class="subtitle" aria-live="polite">
+          <p class="speaker">Melina</p>
+          <p id="subtitle-text"></p>
+        </section>
+
+        <section class="dialogue-shell" aria-label="Dialogue">
+          <div id="transcript" class="transcript">
+            <article class="line line-melina">
+              <span>Melina</span>
+              <p>你来到赐福旁，风仍带着铁锈与雨后的草味。若你愿意，我会把这条路上被遗忘的故事讲给你听。</p>
+            </article>
+          </div>
+          <form id="composer" class="composer" autocomplete="off">
+            <textarea id="prompt" rows="1" placeholder="低声询问..." aria-label="Ask Melina"></textarea>
+            <button id="send-button" class="send-button" type="submit" aria-label="Send">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
